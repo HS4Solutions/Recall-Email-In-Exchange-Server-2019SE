@@ -1,6 +1,6 @@
 # Recall-Email-In-Exchange-Server-2019SE
 Recall Email In Exchange Server 2019SE
-# MAIL AVENGER
+# Safe Way to Recall Mails
 
 A Windows GUI tool for Exchange administrators to find, track and permanently remove a mis-sent email from internal mailboxes, with a backup and an audit trail.
 
