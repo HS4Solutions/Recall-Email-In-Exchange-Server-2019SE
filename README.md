@@ -25,7 +25,7 @@ A Windows GUI tool for Exchange administrators to find, track and permanently re
 ```powershell
 Get-MailboxDatabase -Status | ft Name,DatabaseSize,AvailableNewMailboxSpace
 $pw = Read-Host "Password" -AsSecureString
-New-Mailbox -Name "AuditMailbox" -Alias auditmailbox -UserPrincipalName auditmailbox@2p.com.sa `
+New-Mailbox -Name "AuditMailbox" -Alias auditmailbox -UserPrincipalName auditmailbox@yourdomain.com `
   -Database "YOUR-DB-NAME" -Password $pw -ResetPasswordOnNextLogon $false
 Set-Mailbox AuditMailbox -HiddenFromAddressListsEnabled $true
 Set-User AuditMailbox -Notes "Temporary audit mailbox for CR [CR number]. Restricted: Information Security access only. Delete after retention approval."
@@ -56,7 +56,7 @@ Limit access to Information Security. The mailbox holds copies of the sensitive 
 
 | Field | What to enter |
 |---|---|
-| **Sender (from)** | Sender address, e.g. `a.alshahrani@2p.com.sa` |
+| **Sender (from)** | Sender address, e.g. `example @yourdomain.com` |
 | **Subject** | Exact subject words. **Required**, so the query can never match everything from the sender |
 | **Sent from / Sent to** | Date range of the message (same day for one date) |
 | **Distribution groups** | Groups that received the mail, comma separated. The tool expands them (including nested groups) into mailboxes |
@@ -154,9 +154,9 @@ Files are saved in the script folder (or `%TEMP%` if the script was pasted into 
 ## 9. Manual equivalent (without the GUI)
 
 ```powershell
-$members = Get-DistributionGroupMember hr-staff@2p.com.sa -ResultSize Unlimited | Select -Expand PrimarySmtpAddress
-$targets = $members + "moalzahrani@2p.com.sa" + "a.alshahrani@2p.com.sa" | Sort -Unique
-$query   = 'from:a.alshahrani@2p.com.sa AND sent:2026-12-08 AND subject:"YOUR SUBJECT"'
+$members = Get-DistributionGroupMember Example@yourdomain.com -ResultSize Unlimited | Select -Expand PrimarySmtpAddress
+$targets = $members + "example @yourdomain.com" + "example@yourdomain.com" | Sort -Unique
+$query   = 'from:example@yourdomain.com AND sent:2026-12-08 AND subject:"YOUR SUBJECT"'
 
 $targets | Search-Mailbox -SearchQuery $query -EstimateResultOnly
 $targets | Search-Mailbox -SearchQuery $query -TargetMailbox "AuditMailbox" -TargetFolder "MisSent-BACKUP" -DeleteContent -Force
