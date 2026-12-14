@@ -5,7 +5,7 @@ Recall Email In Exchange Server 2019SE
 A Windows GUI tool for Exchange administrators to find, track and permanently remove a mis-sent email from internal mailboxes, with a backup and an audit trail.
 
 - **Platform:** Microsoft Exchange Server 2016 / 2019 (designed for 2019 CU15), on-premises
-- **Script:** `MailAvenger.ps1` (PowerShell 5.1 + Windows Forms)
+- **Script:** `Safe Way to Recall Mails.ps1` (PowerShell 5.1 + Windows Forms)
 - **Engine:** `Search-Mailbox` (Exchange Management Shell)
 
 > **Warning:** Delete is **permanent**. The tool copies each item to an audit mailbox first, but always scan and log-run before deleting.
@@ -36,16 +36,16 @@ Limit access to Information Security. The mailbox holds copies of the sensitive 
 
 ## 2. Start the tool
 
-1. Copy `MailAvenger.ps1` to the Exchange server (for example `C:\Tools`).
+1. Copy `Safe Way to Recall Mails.ps1` to the Exchange server (for example `C:\Tools`).
 2. Open **Exchange Management Shell** as Administrator.
 3. Run:
    ```powershell
    cd C:\Tools
-   .\MailAvenger.ps1
+   .\Safe Way to Recall Mails.ps1
    ```
    If scripts are blocked:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\MailAvenger.ps1
+   powershell -ExecutionPolicy Bypass -File .\Safe Way to Recall Mails.ps1
    ```
 
 ---
@@ -110,7 +110,7 @@ The **Target mailboxes** tab shows each mailbox with its status (READY, FOUND, C
 - **Typed confirmation.** You must type `DELETE`.
 - **External addresses are never touched** and are flagged.
 - **Audit mailbox protection.** It cannot be a target.
-- **Log file.** Every action is written to `MailAvenger_<date>_<time>.log` next to the script.
+- **Log file.** Every action is written to `Safe Way to Recall Mails_<date>_<time>.log` next to the script.
 
 ---
 
@@ -118,9 +118,9 @@ The **Target mailboxes** tab shows each mailbox with its status (READY, FOUND, C
 
 | File | Content |
 |---|---|
-| `MailAvenger_YYYYMMDD_HHMMSS.log` | Full action log |
-| `MailAvenger_report_YYYYMMDD_HHMMSS.csv` | Targets, status, item counts |
-| `MailAvenger_report_..._tracking.csv` | Message tracking results (if you ran step 2) |
+| `Safe Way to Recall Mails_YYYYMMDD_HHMMSS.log` | Full action log |
+| `Safe Way to Recall Mails_report_YYYYMMDD_HHMMSS.csv` | Targets, status, item counts |
+| `Safe Way to Recall Mails_report_..._tracking.csv` | Message tracking results (if you ran step 2) |
 
 Files are saved in the script folder (or `%TEMP%` if the script was pasted into the shell).
 
